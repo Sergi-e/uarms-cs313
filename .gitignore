@@ -1,0 +1,35 @@
+# Visual Studio
+.vs/
+x64/
+x86/
+Debug/
+Release/
+ipch/
+*.user
+*.suo
+*.sdf
+*.opensdf
+*.VC.db
+*.VC.opendb
+
+# Build output
+*.obj
+*.pdb
+*.ilk
+*.tlog
+*.log
+*.idb
+*.exe
+*.res
+*.lastbuildstate
+*.recipe
+*.vcxproj.FileListAbsolute.txt
+
+# OS and editor
+Thumbs.db
+.DS_Store
+*.tmp
+
+# Keep the connector DLL even though it is a binary
+!Libraries/
+!Libraries/**
