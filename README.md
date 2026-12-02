@@ -38,7 +38,7 @@ registrations, grades, fees, transcripts and the graduating list.
 
 &#x20;  "C:\\xampp\\mysql\\bin\\mysql.exe" -u root < database\\02\_seed.sql
 
-4\. Open UARMS.sln in Visual Studio.
+4\. Open UARMS\\UARMS.sln in Visual Studio.
 
 5\. Check the reference: Project > References should list MySql.Data
 
