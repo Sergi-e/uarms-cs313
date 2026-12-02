@@ -76,5 +76,7 @@ Seed accounts are listed in database/02\_seed.sql.
 
 \## Team
 
-Add each member's name and role here.
+1. Serge Ishimwe
+2. Divine Uwase Ingabire
+3. Salma Awelana Danzuma Nabonadam
 
