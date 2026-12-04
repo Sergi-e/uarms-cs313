@@ -1,0 +1,499 @@
+<mxfile host="app.diagrams.net" agent="UARMS diagram generator">
+  <diagram name="UARMS Database (uarms)" id="page1">
+    <mxGraphModel dx="2092" dy="1251" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1900" pageHeight="1500" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;" value="&lt;b style=&#39;font-size:20px&#39;&gt;UARMS – Database Diagram (MySQL database: uarms)&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;font-size:12px;color:#555&#39;&gt;Generated from database/01_schema.sql · InnoDB · every foreign key is ON DELETE RESTRICT unless the line is labelled CASCADE or SET NULL&lt;/span&gt;" vertex="1">
+          <mxGeometry height="50" width="1200" x="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="programmes.department_no" style="edgeStyle=entityRelationEdgeStyle;html=1;rounded=0;endArrow=ERmandOne;startArrow=ERzeroToMany;endFill=0;startFill=0;strokeWidth=1.2;fontSize=10;labelBackgroundColor=#ffffff;" target="departments.department_no" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="students.programme_no" style="edgeStyle=entityRelationEdgeStyle;html=1;rounded=0;endArrow=ERmandOne;startArrow=ERzeroToMany;endFill=0;startFill=0;strokeWidth=1.2;fontSize=10;labelBackgroundColor=#ffffff;" target="programmes.programme_no" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="lecturers.department_no" style="edgeStyle=entityRelationEdgeStyle;html=1;rounded=0;endArrow=ERmandOne;startArrow=ERzeroToMany;endFill=0;startFill=0;strokeWidth=1.2;fontSize=10;labelBackgroundColor=#ffffff;" target="departments.department_no" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="courses.programme_no" style="edgeStyle=entityRelationEdgeStyle;html=1;rounded=0;endArrow=ERmandOne;startArrow=ERzeroToMany;endFill=0;startFill=0;strokeWidth=1.2;fontSize=10;labelBackgroundColor=#ffffff;" target="programmes.programme_no" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="course_sections.course_no" style="edgeStyle=entityRelationEdgeStyle;html=1;rounded=0;endArrow=ERmandOne;startArrow=ERzeroToMany;endFill=0;startFill=0;strokeWidth=1.2;fontSize=10;labelBackgroundColor=#ffffff;" target="courses.course_no" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="course_sections.term_no" style="edgeStyle=entityRelationEdgeStyle;html=1;rounded=0;endArrow=ERmandOne;startArrow=ERzeroToMany;endFill=0;startFill=0;strokeWidth=1.2;fontSize=10;labelBackgroundColor=#ffffff;" target="academic_terms.term_no" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="course_sections.lecturer_no" style="edgeStyle=entityRelationEdgeStyle;html=1;rounded=0;endArrow=ERmandOne;startArrow=ERzeroToMany;endFill=0;startFill=0;strokeWidth=1.2;fontSize=10;labelBackgroundColor=#ffffff;" target="lecturers.person_no" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="course_registrations.section_no" style="edgeStyle=entityRelationEdgeStyle;html=1;rounded=0;endArrow=ERmandOne;startArrow=ERzeroToMany;endFill=0;startFill=0;strokeWidth=1.2;fontSize=10;labelBackgroundColor=#ffffff;" target="course_sections.section_no" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="course_registrations.student_no" style="edgeStyle=entityRelationEdgeStyle;html=1;rounded=0;endArrow=ERmandOne;startArrow=ERzeroToMany;endFill=0;startFill=0;strokeWidth=1.2;fontSize=10;labelBackgroundColor=#ffffff;" target="students.person_no" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="fee_ledger.student_no" style="edgeStyle=entityRelationEdgeStyle;html=1;rounded=0;endArrow=ERmandOne;startArrow=ERzeroToMany;endFill=0;startFill=0;strokeWidth=1.2;fontSize=10;labelBackgroundColor=#ffffff;" target="students.person_no" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="fee_ledger.term_no" style="edgeStyle=entityRelationEdgeStyle;html=1;rounded=0;endArrow=ERmandOne;startArrow=ERzeroToMany;endFill=0;startFill=0;strokeWidth=1.2;fontSize=10;labelBackgroundColor=#ffffff;" target="academic_terms.term_no" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="grade_entries.registration_no" style="edgeStyle=entityRelationEdgeStyle;html=1;rounded=0;endArrow=ERmandOne;startArrow=ERzeroToOne;endFill=0;startFill=0;strokeWidth=1.2;fontSize=10;labelBackgroundColor=#ffffff;" target="course_registrations.registration_no" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="grade_revisions.entry_no" style="edgeStyle=entityRelationEdgeStyle;html=1;rounded=0;endArrow=ERmandOne;startArrow=ERzeroToMany;endFill=0;startFill=0;strokeWidth=1.2;fontSize=10;labelBackgroundColor=#ffffff;dashed=0;fontColor=#b85450;" target="grade_entries.entry_no" value="CASCADE">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="students.person_no" style="edgeStyle=entityRelationEdgeStyle;html=1;rounded=0;endArrow=ERmandOne;startArrow=ERzeroToOne;endFill=0;startFill=0;strokeWidth=1.2;fontSize=10;labelBackgroundColor=#ffffff;dashed=0;fontColor=#b85450;" target="people.person_no" value="CASCADE">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" edge="1" parent="1" source="lecturers.person_no" style="edgeStyle=entityRelationEdgeStyle;html=1;rounded=0;endArrow=ERmandOne;startArrow=ERzeroToOne;endFill=0;startFill=0;strokeWidth=1.2;fontSize=10;labelBackgroundColor=#ffffff;dashed=0;fontColor=#b85450;" target="people.person_no" value="CASCADE">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" edge="1" parent="1" source="administrative_staff.person_no" style="edgeStyle=entityRelationEdgeStyle;html=1;rounded=0;endArrow=ERmandOne;startArrow=ERzeroToOne;endFill=0;startFill=0;strokeWidth=1.2;fontSize=10;labelBackgroundColor=#ffffff;dashed=0;fontColor=#b85450;" target="people.person_no" value="CASCADE">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" edge="1" parent="1" source="login_accounts.person_no" style="edgeStyle=entityRelationEdgeStyle;html=1;rounded=0;endArrow=ERmandOne;startArrow=ERzeroToOne;endFill=0;startFill=0;strokeWidth=1.2;fontSize=10;labelBackgroundColor=#ffffff;dashed=0;fontColor=#b85450;" target="people.person_no" value="CASCADE">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e18" edge="1" parent="1" source="grade_entries.entered_by" style="edgeStyle=entityRelationEdgeStyle;html=1;rounded=0;endArrow=ERmandOne;startArrow=ERzeroToMany;endFill=0;startFill=0;strokeWidth=1.2;fontSize=10;labelBackgroundColor=#ffffff;" target="login_accounts.account_no" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e19" edge="1" parent="1" source="grade_entries.approved_by" style="edgeStyle=entityRelationEdgeStyle;html=1;rounded=0;endArrow=ERzeroToOne;startArrow=ERzeroToMany;endFill=0;startFill=0;strokeWidth=1.2;fontSize=10;labelBackgroundColor=#ffffff;" target="login_accounts.account_no" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e20" edge="1" parent="1" source="grade_entries.last_changed_by" style="edgeStyle=entityRelationEdgeStyle;html=1;rounded=0;endArrow=ERzeroToOne;startArrow=ERzeroToMany;endFill=0;startFill=0;strokeWidth=1.2;fontSize=10;labelBackgroundColor=#ffffff;" target="login_accounts.account_no" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e21" edge="1" parent="1" source="grade_revisions.changed_by" style="edgeStyle=entityRelationEdgeStyle;html=1;rounded=0;endArrow=ERzeroToOne;startArrow=ERzeroToMany;endFill=0;startFill=0;strokeWidth=1.2;fontSize=10;labelBackgroundColor=#ffffff;" target="login_accounts.account_no" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e22" edge="1" parent="1" source="audit_trail.account_no" style="edgeStyle=entityRelationEdgeStyle;html=1;rounded=0;endArrow=ERzeroToOne;startArrow=ERzeroToMany;endFill=0;startFill=0;strokeWidth=1.2;fontSize=10;labelBackgroundColor=#ffffff;dashed=0;fontColor=#b85450;" target="login_accounts.account_no" value="SET NULL">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e23" edge="1" parent="1" source="grade_entries.letter_awarded" style="edgeStyle=entityRelationEdgeStyle;html=1;dashed=1;endArrow=open;startArrow=none;endFill=0;fontSize=10;fontColor=#666666;labelBackgroundColor=#ffffff;" target="grading_bands.band_letter" value="looked up by trigger">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="departments" parent="1" style="swimlane;html=1;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;swimlaneFillColor=#ffffff;fontSize=13;rounded=1;arcSize=6;absoluteArcSize=1;" value="&lt;b&gt;departments&lt;/b&gt;" vertex="1">
+          <mxGeometry height="96" width="330" x="40" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="departments.department_no" parent="departments" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;b&gt;PK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;b&gt;department_no&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;INT AI&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="departments.department_name" parent="departments" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;b&gt;UQ&lt;/b&gt;&lt;/td&gt;&lt;td&gt;department_name&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;VARCHAR(200)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="departments.archived_on" parent="departments" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;archived_on&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;DATE NULL&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="74" as="geometry" />
+        </mxCell>
+        <mxCell id="programmes" parent="1" style="swimlane;html=1;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;swimlaneFillColor=#ffffff;fontSize=13;rounded=1;arcSize=6;absoluteArcSize=1;" value="&lt;b&gt;programmes&lt;/b&gt;" vertex="1">
+          <mxGeometry height="184" width="330" x="40" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="programmes.programme_no" parent="programmes" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;b&gt;PK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;b&gt;programme_no&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;INT AI&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="programmes.department_no" parent="programmes" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;i&gt;department_no&lt;/i&gt;&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;INT&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="programmes.programme_code" parent="programmes" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;b&gt;UQ&lt;/b&gt;&lt;/td&gt;&lt;td&gt;programme_code&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;VARCHAR(10)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="74" as="geometry" />
+        </mxCell>
+        <mxCell id="programmes.programme_name" parent="programmes" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;b&gt;UQ&lt;/b&gt;&lt;/td&gt;&lt;td&gt;programme_name&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;VARCHAR(200)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="programmes.award_type" parent="programmes" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;award_type&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;ENUM(BSc,BA,MSc,MA,PhD)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="programmes.credits_to_graduate" parent="programmes" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;credits_to_graduate&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;INT = 120&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="programmes.archived_on" parent="programmes" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;archived_on&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;DATE NULL&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="162" as="geometry" />
+        </mxCell>
+        <mxCell id="courses" parent="1" style="swimlane;html=1;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;swimlaneFillColor=#ffffff;fontSize=13;rounded=1;arcSize=6;absoluteArcSize=1;" value="&lt;b&gt;courses&lt;/b&gt;" vertex="1">
+          <mxGeometry height="184" width="330" x="440" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="courses.course_no" parent="courses" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;b&gt;PK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;b&gt;course_no&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;INT AI&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="courses.programme_no" parent="courses" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;i&gt;programme_no&lt;/i&gt;&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;INT&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="courses.course_code" parent="courses" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;b&gt;UQ&lt;/b&gt;&lt;/td&gt;&lt;td&gt;course_code&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;VARCHAR(50)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="74" as="geometry" />
+        </mxCell>
+        <mxCell id="courses.course_title" parent="courses" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;course_title&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;VARCHAR(300)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="courses.credit_hours" parent="courses" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;credit_hours&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;INT&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="courses.study_level" parent="courses" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;study_level&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;INT&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="courses.archived_on" parent="courses" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;archived_on&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;DATE NULL&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="162" as="geometry" />
+        </mxCell>
+        <mxCell id="students" parent="1" style="swimlane;html=1;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;swimlaneFillColor=#ffffff;fontSize=13;rounded=1;arcSize=6;absoluteArcSize=1;" value="&lt;b&gt;students&lt;/b&gt;" vertex="1">
+          <mxGeometry height="228" width="330" x="40" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="students.person_no" parent="students" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;b&gt;PK,FK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;b&gt;person_no&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;INT&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="students.index_number" parent="students" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;b&gt;UQ&lt;/b&gt;&lt;/td&gt;&lt;td&gt;index_number&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;CHAR(8)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="students.programme_no" parent="students" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;i&gt;programme_no&lt;/i&gt;&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;INT&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="74" as="geometry" />
+        </mxCell>
+        <mxCell id="students.intake_year" parent="students" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;intake_year&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;INT&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="students.current_level" parent="students" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;current_level&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;INT = 100&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="students.standing" parent="students" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;standing&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;ENUM(Active,Deferred,...)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="students.guardian_name" parent="students" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;guardian_name&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;VARCHAR(150) NULL&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="162" as="geometry" />
+        </mxCell>
+        <mxCell id="students.guardian_phone" parent="students" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;guardian_phone&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;VARCHAR(30) NULL&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="184" as="geometry" />
+        </mxCell>
+        <mxCell id="students.previous_school" parent="students" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;previous_school&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;VARCHAR(200) NULL&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="206" as="geometry" />
+        </mxCell>
+        <mxCell id="lecturers" parent="1" style="swimlane;html=1;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;swimlaneFillColor=#ffffff;fontSize=13;rounded=1;arcSize=6;absoluteArcSize=1;" value="&lt;b&gt;lecturers&lt;/b&gt;" vertex="1">
+          <mxGeometry height="184" width="330" x="440" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="lecturers.person_no" parent="lecturers" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;b&gt;PK,FK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;b&gt;person_no&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;INT&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="lecturers.staff_code" parent="lecturers" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;b&gt;UQ&lt;/b&gt;&lt;/td&gt;&lt;td&gt;staff_code&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;VARCHAR(20)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="lecturers.department_no" parent="lecturers" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;i&gt;department_no&lt;/i&gt;&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;INT&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="74" as="geometry" />
+        </mxCell>
+        <mxCell id="lecturers.academic_rank" parent="lecturers" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;academic_rank&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;VARCHAR(100) NULL&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="lecturers.highest_qualification" parent="lecturers" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;highest_qualification&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;VARCHAR(200) NULL&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="lecturers.hired_on" parent="lecturers" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;hired_on&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;DATE NULL&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="lecturers.contract_type" parent="lecturers" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;contract_type&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;ENUM(Full-time,...)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="162" as="geometry" />
+        </mxCell>
+        <mxCell id="administrative_staff" parent="1" style="swimlane;html=1;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;swimlaneFillColor=#ffffff;fontSize=13;rounded=1;arcSize=6;absoluteArcSize=1;" value="&lt;b&gt;administrative_staff&lt;/b&gt;" vertex="1">
+          <mxGeometry height="118" width="330" x="440" y="1060" as="geometry" />
+        </mxCell>
+        <mxCell id="administrative_staff.person_no" parent="administrative_staff" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;b&gt;PK,FK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;b&gt;person_no&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;INT&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="administrative_staff.staff_code" parent="administrative_staff" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;b&gt;UQ&lt;/b&gt;&lt;/td&gt;&lt;td&gt;staff_code&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;VARCHAR(20)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="administrative_staff.job_title" parent="administrative_staff" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;job_title&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;VARCHAR(100) NULL&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="74" as="geometry" />
+        </mxCell>
+        <mxCell id="administrative_staff.hired_on" parent="administrative_staff" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;hired_on&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;DATE NULL&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="people" parent="1" style="swimlane;html=1;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;swimlaneFillColor=#ffffff;fontSize=13;rounded=1;arcSize=6;absoluteArcSize=1;" value="&lt;b&gt;people&lt;/b&gt;" vertex="1">
+          <mxGeometry height="294" width="330" x="40" y="930" as="geometry" />
+        </mxCell>
+        <mxCell id="people.person_no" parent="people" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;b&gt;PK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;b&gt;person_no&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;INT AI&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="people.given_name" parent="people" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;given_name&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;VARCHAR(100)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="people.surname" parent="people" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;surname&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;VARCHAR(100)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="74" as="geometry" />
+        </mxCell>
+        <mxCell id="people.middle_names" parent="people" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;middle_names&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;VARCHAR(100) NULL&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="people.born_on" parent="people" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;born_on&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;DATE&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="people.sex" parent="people" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;sex&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;ENUM(Female,Male,Other)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="people.nationality" parent="people" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;nationality&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;VARCHAR(100) NULL&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="162" as="geometry" />
+        </mxCell>
+        <mxCell id="people.email_address" parent="people" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;b&gt;UQ&lt;/b&gt;&lt;/td&gt;&lt;td&gt;email_address&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;VARCHAR(150)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="184" as="geometry" />
+        </mxCell>
+        <mxCell id="people.phone_number" parent="people" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;phone_number&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;VARCHAR(30) NULL&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="206" as="geometry" />
+        </mxCell>
+        <mxCell id="people.home_address" parent="people" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;home_address&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;VARCHAR(255) NULL&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="228" as="geometry" />
+        </mxCell>
+        <mxCell id="people.photo_file" parent="people" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;photo_file&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;VARCHAR(255) NULL&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="people.date_recorded" parent="people" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;date_recorded&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;TIMESTAMP&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="272" as="geometry" />
+        </mxCell>
+        <mxCell id="login_accounts" parent="1" style="swimlane;html=1;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;swimlaneFillColor=#ffffff;fontSize=13;rounded=1;arcSize=6;absoluteArcSize=1;" value="&lt;b&gt;login_accounts&lt;/b&gt;" vertex="1">
+          <mxGeometry height="250" width="330" x="840" y="930" as="geometry" />
+        </mxCell>
+        <mxCell id="login_accounts.account_no" parent="login_accounts" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;b&gt;PK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;b&gt;account_no&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;INT AI&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="login_accounts.person_no" parent="login_accounts" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;b&gt;FK,UQ&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;i&gt;person_no&lt;/i&gt;&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;INT&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="login_accounts.username" parent="login_accounts" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;b&gt;UQ&lt;/b&gt;&lt;/td&gt;&lt;td&gt;username&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;VARCHAR(100)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="74" as="geometry" />
+        </mxCell>
+        <mxCell id="login_accounts.password_salt" parent="login_accounts" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;password_salt&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;CHAR(16)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="login_accounts.password_digest" parent="login_accounts" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;password_digest&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;CHAR(64) SHA-256&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="login_accounts.access_role" parent="login_accounts" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;access_role&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;ENUM(Admin,Lecturer,Student)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="login_accounts.account_enabled" parent="login_accounts" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;account_enabled&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;TINYINT(1) = 1&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="162" as="geometry" />
+        </mxCell>
+        <mxCell id="login_accounts.failed_attempts" parent="login_accounts" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;failed_attempts&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;INT = 0&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="184" as="geometry" />
+        </mxCell>
+        <mxCell id="login_accounts.locked_until" parent="login_accounts" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;locked_until&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;DATETIME NULL&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="206" as="geometry" />
+        </mxCell>
+        <mxCell id="login_accounts.last_signed_in" parent="login_accounts" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;last_signed_in&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;DATETIME NULL&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="228" as="geometry" />
+        </mxCell>
+        <mxCell id="academic_terms" parent="1" style="swimlane;html=1;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;swimlaneFillColor=#ffffff;fontSize=13;rounded=1;arcSize=6;absoluteArcSize=1;" value="&lt;b&gt;academic_terms&lt;/b&gt;" vertex="1">
+          <mxGeometry height="162" width="330" x="840" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="academic_terms.term_no" parent="academic_terms" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;b&gt;PK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;b&gt;term_no&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;INT AI&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="academic_terms.academic_year" parent="academic_terms" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;b&gt;UQ1&lt;/b&gt;&lt;/td&gt;&lt;td&gt;academic_year&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;VARCHAR(9)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="academic_terms.term_label" parent="academic_terms" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;b&gt;UQ1&lt;/b&gt;&lt;/td&gt;&lt;td&gt;term_label&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;ENUM(Semester 1,...)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="74" as="geometry" />
+        </mxCell>
+        <mxCell id="academic_terms.starts_on" parent="academic_terms" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;starts_on&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;DATE NULL&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="academic_terms.ends_on" parent="academic_terms" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;ends_on&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;DATE NULL&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="academic_terms.term_open" parent="academic_terms" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;term_open&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;TINYINT(1) = 0&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="course_sections" parent="1" style="swimlane;html=1;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;swimlaneFillColor=#ffffff;fontSize=13;rounded=1;arcSize=6;absoluteArcSize=1;" value="&lt;b&gt;course_sections&lt;/b&gt;" vertex="1">
+          <mxGeometry height="140" width="330" x="840" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="course_sections.section_no" parent="course_sections" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;b&gt;PK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;b&gt;section_no&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;INT AI&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="course_sections.course_no" parent="course_sections" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;b&gt;FK,UQ1&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;i&gt;course_no&lt;/i&gt;&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;INT&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="course_sections.term_no" parent="course_sections" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;b&gt;FK,UQ1&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;i&gt;term_no&lt;/i&gt;&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;INT&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="74" as="geometry" />
+        </mxCell>
+        <mxCell id="course_sections.lecturer_no" parent="course_sections" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;i&gt;lecturer_no&lt;/i&gt;&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;INT&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="course_sections.seat_limit" parent="course_sections" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;seat_limit&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;INT = 60&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="course_registrations" parent="1" style="swimlane;html=1;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;swimlaneFillColor=#ffffff;fontSize=13;rounded=1;arcSize=6;absoluteArcSize=1;" value="&lt;b&gt;course_registrations&lt;/b&gt;" vertex="1">
+          <mxGeometry height="140" width="330" x="840" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="course_registrations.registration_no" parent="course_registrations" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;b&gt;PK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;b&gt;registration_no&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;INT AI&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="course_registrations.student_no" parent="course_registrations" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;b&gt;FK,UQ1&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;i&gt;student_no&lt;/i&gt;&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;INT&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="course_registrations.section_no" parent="course_registrations" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;b&gt;FK,UQ1&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;i&gt;section_no&lt;/i&gt;&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;INT&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="74" as="geometry" />
+        </mxCell>
+        <mxCell id="course_registrations.registered_on" parent="course_registrations" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;registered_on&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;DATETIME&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="course_registrations.registration_status" parent="course_registrations" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;registration_status&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;ENUM(Registered,Dropped)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="grade_entries" parent="1" style="swimlane;html=1;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;swimlaneFillColor=#ffffff;fontSize=13;rounded=1;arcSize=6;absoluteArcSize=1;" value="&lt;b&gt;grade_entries&lt;/b&gt;" vertex="1">
+          <mxGeometry height="250" width="330" x="1240" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="grade_entries.entry_no" parent="grade_entries" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;b&gt;PK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;b&gt;entry_no&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;INT AI&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="grade_entries.registration_no" parent="grade_entries" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;b&gt;FK,UQ&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;i&gt;registration_no&lt;/i&gt;&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;INT&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="grade_entries.raw_score" parent="grade_entries" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;raw_score&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;DECIMAL(5,2) 0-100&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="74" as="geometry" />
+        </mxCell>
+        <mxCell id="grade_entries.letter_awarded" parent="grade_entries" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;letter_awarded&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;VARCHAR(2) (trigger)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="grade_entries.points_awarded" parent="grade_entries" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;points_awarded&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;DECIMAL(3,2) (trigger)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="grade_entries.workflow_state" parent="grade_entries" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;workflow_state&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;ENUM(Draft,Submitted,Approved)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="grade_entries.entered_by" parent="grade_entries" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;i&gt;entered_by&lt;/i&gt;&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;INT&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="162" as="geometry" />
+        </mxCell>
+        <mxCell id="grade_entries.approved_by" parent="grade_entries" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;i&gt;approved_by&lt;/i&gt;&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;INT NULL&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="184" as="geometry" />
+        </mxCell>
+        <mxCell id="grade_entries.last_changed_by" parent="grade_entries" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;i&gt;last_changed_by&lt;/i&gt;&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;INT NULL&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="206" as="geometry" />
+        </mxCell>
+        <mxCell id="grade_entries.last_changed_at" parent="grade_entries" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;last_changed_at&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;DATETIME&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="228" as="geometry" />
+        </mxCell>
+        <mxCell id="grade_revisions" parent="1" style="swimlane;html=1;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;swimlaneFillColor=#ffffff;fontSize=13;rounded=1;arcSize=6;absoluteArcSize=1;" value="&lt;b&gt;grade_revisions&lt;/b&gt;" vertex="1">
+          <mxGeometry height="206" width="330" x="1240" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="grade_revisions.revision_no" parent="grade_revisions" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;b&gt;PK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;b&gt;revision_no&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;INT AI&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="grade_revisions.entry_no" parent="grade_revisions" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;i&gt;entry_no&lt;/i&gt;&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;INT&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="grade_revisions.score_before" parent="grade_revisions" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;score_before&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;DECIMAL(5,2) NULL&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="74" as="geometry" />
+        </mxCell>
+        <mxCell id="grade_revisions.score_after" parent="grade_revisions" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;score_after&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;DECIMAL(5,2)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="grade_revisions.state_before" parent="grade_revisions" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;state_before&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;ENUM NULL&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="grade_revisions.state_after" parent="grade_revisions" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;state_after&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;ENUM&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="grade_revisions.changed_by" parent="grade_revisions" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;i&gt;changed_by&lt;/i&gt;&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;INT NULL&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="162" as="geometry" />
+        </mxCell>
+        <mxCell id="grade_revisions.changed_at" parent="grade_revisions" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;changed_at&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;DATETIME&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="184" as="geometry" />
+        </mxCell>
+        <mxCell id="grading_bands" parent="1" style="swimlane;html=1;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;swimlaneFillColor=#ffffff;fontSize=13;rounded=1;arcSize=6;absoluteArcSize=1;" value="&lt;b&gt;grading_bands&lt;/b&gt;" vertex="1">
+          <mxGeometry height="96" width="330" x="1240" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="grading_bands.band_letter" parent="grading_bands" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;b&gt;PK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;b&gt;band_letter&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;VARCHAR(2)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="grading_bands.minimum_score" parent="grading_bands" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;minimum_score&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;DECIMAL(5,2)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="grading_bands.band_points" parent="grading_bands" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;band_points&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;DECIMAL(3,2)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="74" as="geometry" />
+        </mxCell>
+        <mxCell id="degree_classifications" parent="1" style="swimlane;html=1;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;swimlaneFillColor=#ffffff;fontSize=13;rounded=1;arcSize=6;absoluteArcSize=1;" value="&lt;b&gt;degree_classifications&lt;/b&gt;" vertex="1">
+          <mxGeometry height="74" width="330" x="1240" y="750" as="geometry" />
+        </mxCell>
+        <mxCell id="degree_classifications.class_title" parent="degree_classifications" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;b&gt;PK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;b&gt;class_title&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;VARCHAR(50)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="degree_classifications.minimum_gpa" parent="degree_classifications" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;minimum_gpa&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;DECIMAL(3,2)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="index_counters" parent="1" style="swimlane;html=1;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;swimlaneFillColor=#ffffff;fontSize=13;rounded=1;arcSize=6;absoluteArcSize=1;" value="&lt;b&gt;index_counters&lt;/b&gt;" vertex="1">
+          <mxGeometry height="96" width="330" x="1640" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="index_counters.intake_year" parent="index_counters" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;b&gt;PK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;b&gt;intake_year&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;INT&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="index_counters.programme_no" parent="index_counters" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;b&gt;PK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;b&gt;programme_no&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;INT&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="index_counters.last_sequence" parent="index_counters" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;last_sequence&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;INT&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="74" as="geometry" />
+        </mxCell>
+        <mxCell id="fee_ledger" parent="1" style="swimlane;html=1;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;swimlaneFillColor=#ffffff;fontSize=13;rounded=1;arcSize=6;absoluteArcSize=1;" value="&lt;b&gt;fee_ledger&lt;/b&gt;" vertex="1">
+          <mxGeometry height="162" width="330" x="840" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="fee_ledger.ledger_no" parent="fee_ledger" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;b&gt;PK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;b&gt;ledger_no&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;INT AI&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="fee_ledger.student_no" parent="fee_ledger" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;b&gt;FK,UQ1&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;i&gt;student_no&lt;/i&gt;&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;INT&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="fee_ledger.term_no" parent="fee_ledger" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;b&gt;FK,UQ1&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;i&gt;term_no&lt;/i&gt;&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;INT&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="74" as="geometry" />
+        </mxCell>
+        <mxCell id="fee_ledger.amount_billed" parent="fee_ledger" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;amount_billed&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;DECIMAL(10,2)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="fee_ledger.amount_settled" parent="fee_ledger" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;amount_settled&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;DECIMAL(10,2) = 0&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="fee_ledger.last_payment_on" parent="fee_ledger" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;last_payment_on&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;DATE NULL&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="audit_trail" parent="1" style="swimlane;html=1;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;swimlaneFillColor=#ffffff;fontSize=13;rounded=1;arcSize=6;absoluteArcSize=1;" value="&lt;b&gt;audit_trail&lt;/b&gt;" vertex="1">
+          <mxGeometry height="184" width="330" x="1240" y="930" as="geometry" />
+        </mxCell>
+        <mxCell id="audit_trail.trail_no" parent="audit_trail" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;b&gt;PK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;b&gt;trail_no&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;BIGINT AI&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="audit_trail.account_no" parent="audit_trail" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;i&gt;account_no&lt;/i&gt;&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;INT NULL&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="audit_trail.action_taken" parent="audit_trail" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;action_taken&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;VARCHAR(50)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="74" as="geometry" />
+        </mxCell>
+        <mxCell id="audit_trail.target_table" parent="audit_trail" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;target_table&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;VARCHAR(50) NULL&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="audit_trail.target_key" parent="audit_trail" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;target_key&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;INT NULL&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="audit_trail.detail_text" parent="audit_trail" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;detail_text&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;VARCHAR(500) NULL&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="audit_trail.logged_at" parent="audit_trail" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-size:11px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:38px;color:#444&quot;&gt;&lt;/td&gt;&lt;td&gt;logged_at&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#777&quot;&gt;DATETIME&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="22" width="330" y="162" as="geometry" />
+        </mxCell>
+        <mxCell id="views" parent="1" style="swimlane;html=1;startSize=30;swimlaneFillColor=#ffffff;fontSize=13;rounded=1;arcSize=6;absoluteArcSize=1;collapsible=0;" value="&lt;b&gt;Views&lt;/b&gt; (read-only, used by the reports)" vertex="1">
+          <mxGeometry height="216" width="330" x="1640" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="views.v_approved_results" parent="views" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;whiteSpace=wrap;fontSize=11;" value="&lt;b&gt;v_approved_results&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;color:#555&#39;&gt;Approved grades only, joined to student, course, term&lt;/span&gt;" vertex="1">
+          <mxGeometry height="44" width="330" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="views.v_student_standing" parent="views" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;whiteSpace=wrap;fontSize=11;" value="&lt;b&gt;v_student_standing&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;color:#555&#39;&gt;credits_attempted, credits_earned, cumulative_gpa per student&lt;/span&gt;" vertex="1">
+          <mxGeometry height="44" width="330" y="78" as="geometry" />
+        </mxCell>
+        <mxCell id="views.v_transcript_lines" parent="views" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;whiteSpace=wrap;fontSize=11;" value="&lt;b&gt;v_transcript_lines&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;color:#555&#39;&gt;One row per approved course result (Transcript report)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="44" width="330" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="views.v_graduation_candidates" parent="views" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;whiteSpace=wrap;fontSize=11;" value="&lt;b&gt;v_graduation_candidates&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;color:#555&#39;&gt;Active students with credits_earned ≥ credits_to_graduate, GPA and degree_class (Graduating List report)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="44" width="330" y="166" as="geometry" />
+        </mxCell>
+        <mxCell id="routines" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=11;arcSize=4;" value="&lt;b&gt;Stored routines and triggers&lt;/b&gt;&lt;br&gt;• issue_index_number(programme, year) → CHAR(8)  [function; uses index_counters]&lt;br&gt;• note_login_attempt(username, succeeded)  [procedure; locks after 5 failures for 15 min]&lt;br&gt;• before_grade_entry_insert / _update  [triggers; set letter + points from grading_bands, block self-approval, lock approved scores]&lt;br&gt;• after_grade_entry_insert / _update  [triggers; write grade_revisions history]" vertex="1">
+          <mxGeometry height="200" width="330" x="1640" y="436" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=11;arcSize=4;" value="&lt;b&gt;Legend&lt;/b&gt;&lt;br&gt;&lt;b&gt;PK&lt;/b&gt; primary key · &lt;b&gt;FK&lt;/b&gt; foreign key · &lt;b&gt;UQ&lt;/b&gt; unique · &lt;b&gt;UQ1&lt;/b&gt; part of a composite unique key · &lt;b&gt;AI&lt;/b&gt; AUTO_INCREMENT · &lt;b&gt;NULL&lt;/b&gt; nullable (all other columns NOT NULL)&lt;br&gt;&lt;br&gt;Crow&#39;s foot ends: ‖ exactly one · ○| zero or one · ○&amp;lt; zero or many&lt;br&gt;&lt;font color=&#39;#b85450&#39;&gt;Red line&lt;/font&gt;: ON DELETE CASCADE / SET NULL · grey line: RESTRICT (delete refused while child rows exist)&lt;br&gt;&lt;br&gt;&lt;span style=&#39;background:#dae8fc&#39;&gt;&amp;nbsp;people &amp;amp; accounts&amp;nbsp;&lt;/span&gt; &lt;span style=&#39;background:#d5e8d4&#39;&gt;&amp;nbsp;academic structure&amp;nbsp;&lt;/span&gt; &lt;span style=&#39;background:#ffe6cc&#39;&gt;&amp;nbsp;teaching &amp;amp; grades&amp;nbsp;&lt;/span&gt; &lt;span style=&#39;background:#e1d5e7&#39;&gt;&amp;nbsp;fees &amp;amp; audit&amp;nbsp;&lt;/span&gt; &lt;span style=&#39;background:#f5f5f5&#39;&gt;&amp;nbsp;lookup / settings&amp;nbsp;&lt;/span&gt;" vertex="1">
+          <mxGeometry height="230" width="330" x="1640" y="666" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
