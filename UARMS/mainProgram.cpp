@@ -1,29 +1,28 @@
-#include "data/StudentRepository.h"
-#using <System.Windows.Forms.dll>
-#using <System.Drawing.dll>
+#include "forms/frmSignIn.h"
+#include "forms/frmWorkspace.h"
 
 using namespace System;
-using namespace System::Collections::Generic;
-using namespace System::Text;
 using namespace System::Windows::Forms;
 using namespace UarmsCore;
 
-// Temporary start-up check; the login form replaces this later.
+// Windows Forms needs a single-threaded apartment
 [STAThreadAttribute]
 int main(array<String^>^ args)
 {
-    try
+    Application::EnableVisualStyles();
+    Application::SetCompatibleTextRenderingDefault(false);
+
+    // loop so Sign Out goes back to the sign-in screen instead of ending the program
+    bool keepRunning = true;
+    while (keepRunning)
     {
-        List<Student^>^ roster = StudentRepository::fetchAllStudents();
-        StringBuilder^ report = gcnew StringBuilder();
-        for each (Student ^ learner in roster)
-            report->AppendLine(learner->ToString());
-        MessageBox::Show(report->ToString(),
-            String::Format("Database check: {0} students", roster->Count));
-    }
-    catch (Exception^ ex)
-    {
-        MessageBox::Show(ex->Message, "Database check failed");
+        frmSignIn^ signInScreen = gcnew frmSignIn();
+        if (signInScreen->ShowDialog() != System::Windows::Forms::DialogResult::OK)
+            break;
+
+        frmWorkspace^ workspace = gcnew frmWorkspace();
+        Application::Run(workspace);
+        keepRunning = workspace->SignOutRequested;
     }
     return 0;
 }
