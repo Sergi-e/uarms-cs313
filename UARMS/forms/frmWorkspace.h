@@ -3,13 +3,14 @@
 #using <System.Drawing.dll>
 #using <System.Windows.Forms.dll>
 #include "../services/SessionContext.h"
+#include "ScreenCatalog.h"
 
 namespace UarmsCore {
     using namespace System;
     using namespace System::Drawing;
     using namespace System::Windows::Forms;
 
-    // the menus depend on the role. the entries are placeholders until their forms exist
+    // the menus depend on the role. entries without a screen yet show a placeholder
     public ref class frmWorkspace : public Form
     {
     public:
@@ -119,10 +120,12 @@ namespace UarmsCore {
             account->DropDownItems->Add(leave);
         }
 
-        // stand-in, swap each entry for its real form as we build them
+        // screens are registered in ScreenCatalog
         void onEntryClicked(Object^ sender, EventArgs^ e)
         {
             ToolStripMenuItem^ entry = safe_cast<ToolStripMenuItem^>(sender);
+            if (ScreenCatalog::tryOpen(entry->Text, this))
+                return;
             MessageBox::Show(entry->Text + " opens here in the next build step.", "Coming soon");
         }
 
