@@ -4,6 +4,7 @@
 #include "frmCourses.h"
 #include "frmAcademicTerms.h"
 #include "frmCourseSections.h"
+#include "frmStudents.h"
 
 namespace UarmsCore {
     using namespace System;
@@ -28,6 +29,7 @@ namespace UarmsCore {
             if (caption == "Courses") { showInside(parent, gcnew frmCourses()); return true; }
             if (caption == "Academic Terms") { showInside(parent, gcnew frmAcademicTerms()); return true; }
             if (caption == "Course Sections") { showInside(parent, gcnew frmCourseSections()); return true; }
+            if (caption == "Students") { showInside(parent, gcnew frmStudents()); return true; }
             return false;
         }
     };
