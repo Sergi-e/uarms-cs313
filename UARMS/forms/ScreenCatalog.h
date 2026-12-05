@@ -6,6 +6,10 @@
 #include "frmCourseSections.h"
 #include "frmStudents.h"
 #include "frmRegistration.h"
+#include "frmGradeEntry.h"
+#include "frmGradeApproval.h"
+#include "frmMySections.h"
+#include "frmReports.h"
 
 namespace UarmsCore {
     using namespace System;
@@ -32,6 +36,18 @@ namespace UarmsCore {
             if (caption == "Course Sections") { showInside(parent, gcnew frmCourseSections()); return true; }
             if (caption == "Students") { showInside(parent, gcnew frmStudents()); return true; }
             if (caption == "Register for Courses") { showInside(parent, gcnew frmRegistration()); return true; }
+            if (caption == "My Sections") { showInside(parent, gcnew frmMySections()); return true; }
+            if (caption == "Enter Grades" || caption == "Submit Grades for Approval")
+            {
+                showInside(parent, gcnew frmGradeEntry());
+                return true;
+            }
+            if (caption == "Approve Grades") { showInside(parent, gcnew frmGradeApproval()); return true; }
+            if (caption == "Transcripts" || caption == "Graduation List" || caption == "My Results" || caption == "My Transcript")
+            {
+                showInside(parent, gcnew frmReports(caption));
+                return true;
+            }
             return false;
         }
     };
