@@ -1,4 +1,7 @@
 #pragma once
+#include "frmLecturers.h"
+#include "frmAdministrativeStaff.h"
+#include "frmFees.h"
 #include "frmDepartments.h"
 #include "frmProgrammes.h"
 #include "frmCourses.h"
@@ -48,6 +51,9 @@ namespace UarmsCore {
                 showInside(parent, gcnew frmReports(caption));
                 return true;
             }
+            if (caption == "Lecturers") { showInside(parent, gcnew frmLecturers()); return true; }
+            if (caption == "Administrative Staff") { showInside(parent, gcnew frmAdministrativeStaff()); return true; }
+            if (caption == "Fees") { showInside(parent, gcnew frmFees()); return true; }
             return false;
         }
     };
