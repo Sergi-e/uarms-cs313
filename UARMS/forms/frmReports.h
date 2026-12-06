@@ -1,6 +1,7 @@
 #pragma once
 #using <System.dll>
 #using <System.Data.dll>
+#using <System.Xml.dll>
 #using <System.Drawing.dll>
 #using <System.Windows.Forms.dll>
 #include "../data/ReportRepository.h"
