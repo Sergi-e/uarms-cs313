@@ -122,7 +122,7 @@ namespace UarmsCore {
             finally { link->Close(); }
         }
 
-        // archives instead of deleting: programmes and lecturers still point at this row
+        // archives, programmes still point at it
         virtual bool remove(int key)
         {
             MySqlConnection^ link = DatabaseGateway::openLink();
