@@ -8,7 +8,6 @@ namespace UarmsCore {
     using namespace System::Collections::Generic;
     using namespace MySql::Data::MySqlClient;
 
-    // the report views are read as plain tables, so the grid shows whatever columns a view has
     public ref class ReportRepository abstract sealed
     {
     private:
@@ -20,7 +19,7 @@ namespace UarmsCore {
             return table;
         }
 
-        // a view may name the student by index number or by person number
+        // some views use index number, some a number id
         static String^ findStudentColumn(MySqlConnection^ link, String^ viewName)
         {
             List<String^>^ present = gcnew List<String^>();
@@ -65,12 +64,16 @@ namespace UarmsCore {
             finally { link->Close(); }
         }
 
+        // class of year is the last 4 digits of the index number
         static DataTable^ graduationList()
         {
             MySqlConnection^ link = DatabaseGateway::openLink();
             try
             {
-                MySqlCommand^ command = gcnew MySqlCommand("SELECT * FROM v_graduation_candidates", link);
+                MySqlCommand^ command = gcnew MySqlCommand(
+                    "SELECT student_name, index_number, RIGHT(index_number, 4) AS class_of, programme_name, "
+                    "credits_earned, cumulative_gpa, degree_class FROM v_graduation_candidates "
+                    "ORDER BY class_of, cumulative_gpa DESC, student_name", link);
                 return readTable(command);
             }
             finally { link->Close(); }
