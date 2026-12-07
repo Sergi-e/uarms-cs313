@@ -9,7 +9,7 @@ namespace UarmsCore {
     public ref class AuditLogger abstract sealed
     {
     public:
-        // a failed log write must never undo or block the action it describes
+        // a logging failure must not stop the real action
         static void log(String^ action, String^ table, int key, String^ detail)
         {
             try
