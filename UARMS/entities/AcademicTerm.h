@@ -35,6 +35,7 @@ namespace UarmsCore {
 
         String^ displayName() { return yearText + " " + TermLabel; }
 
+        // end has to be after start
         void checkDates()
         {
             if (DateTime::Compare(EndsOn, StartsOn) <= 0)
