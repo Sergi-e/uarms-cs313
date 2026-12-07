@@ -17,7 +17,7 @@ namespace UarmsCore {
         property int StudyLevel;
         property DateTime ArchivedOn;
 
-        // saved in capitals so csis 112 and CSIS 112 can't both exist
+        // stored in capitals
         property String^ CourseCode {
             String^ get() { return codeText; }
             void set(String^ value) {
@@ -36,7 +36,7 @@ namespace UarmsCore {
             }
         }
 
-        // the screen only offers 0.5 and 1, this just stops nonsense values
+        // really 0.5 or 1, the form only offers those
         property double CreditHours {
             double get() { return unitsValue; }
             void set(double value) {
@@ -56,6 +56,7 @@ namespace UarmsCore {
             ArchivedOn = DateTime::MinValue;
         }
 
+        // no archive date means still active
         bool isArchived() { return DateTime::Compare(ArchivedOn, DateTime::MinValue) != 0; }
     };
 }
