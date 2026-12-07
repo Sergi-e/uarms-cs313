@@ -11,7 +11,6 @@ namespace UarmsCore {
     public ref class CourseRepository : public IRepository<Course^>
     {
     private:
-        // joined to programmes so the grid can show the programme name
         literal String^ SelectColumns =
             L"SELECT c.course_no, c.programme_no, p.programme_name, c.course_code, c.course_title, "
             L"c.credit_hours, c.study_level, c.archived_on "
@@ -71,7 +70,7 @@ namespace UarmsCore {
             finally { link->Close(); }
         }
 
-        // course registration will use this to list one programme's courses
+        // spare, nothing calls it yet
         List<Course^>^ fetchByProgramme(int programmeNo)
         {
             MySqlConnection^ link = DatabaseGateway::openLink();
@@ -155,7 +154,7 @@ namespace UarmsCore {
             finally { link->Close(); }
         }
 
-        // archive, not delete: sections and past grades still point at the course
+        // archives, grades still need the course
         virtual bool remove(int key)
         {
             MySqlConnection^ link = DatabaseGateway::openLink();
