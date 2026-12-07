@@ -84,9 +84,9 @@ namespace UarmsCore {
             inputAmountBilled = makeMoneyBox(96);
             inputAmountSettled = makeMoneyBox(134);
 
-            // the tick box means "a payment has been made", unticked stores no date
             pickerLastPayment = gcnew DateTimePicker();
             pickerLastPayment->Format = DateTimePickerFormat::Short;
+            // unticked means no payment date
             pickerLastPayment->ShowCheckBox = true;
             pickerLastPayment->SetBounds(150, 172, 150, 26);
 
@@ -131,7 +131,6 @@ namespace UarmsCore {
                 comboTerm->Items->Add(gcnew ListChoice(pair.Key, pair.Value));
         }
 
-        // the roster is capped at 200, so the search box narrows this list as well as the grid
         void loadStudentChoices(String^ filter)
         {
             comboStudent->Items->Clear();
@@ -145,7 +144,7 @@ namespace UarmsCore {
                 combo->SelectedIndex = 0;
         }
 
-        // a student who was filtered out of the list is added back so Save can't change the wrong person
+        // search can hide the student, so add them back
         void selectOrAddChoice(ComboBox^ combo, int key, String^ text)
         {
             for each (Object^ item in combo->Items)
@@ -195,7 +194,6 @@ namespace UarmsCore {
             gridFees->ClearSelection();
         }
 
-        // the entity setters and validate() do the checking, so bad input throws from here
         Fee^ readFields()
         {
             if (comboStudent->SelectedItem == nullptr)
