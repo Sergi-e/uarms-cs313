@@ -40,6 +40,7 @@ namespace UarmsCore {
     private:
         String^ mode;
         ComboBox^ comboStudent;
+        ComboBox^ comboClassYear;
         DataGridView^ gridMain;
         DataGridView^ gridSummary;
         Label^ labelSummary;
@@ -108,6 +109,19 @@ namespace UarmsCore {
                 this->Controls->Add(makeButton("Show", 560, 48, 100, gcnew EventHandler(this, &frmReports::onShowClicked)));
             }
 
+            if (mode == "Graduation List")
+            {
+                Label^ labelYear = gcnew Label();
+                labelYear->Text = "Class of:";
+                labelYear->SetBounds(20, 55, 70, 22);
+                comboClassYear = gcnew ComboBox();
+                comboClassYear->DropDownStyle = ComboBoxStyle::DropDownList;
+                comboClassYear->SetBounds(95, 52, 160, 26);
+                comboClassYear->SelectedIndexChanged += gcnew EventHandler(this, &frmReports::onClassYearChanged);
+                this->Controls->Add(labelYear);
+                this->Controls->Add(comboClassYear);
+            }
+
             if (mode == "Graduation List" || mode == "My Results")
             {
                 labelSummary->Visible = false;
@@ -115,7 +129,7 @@ namespace UarmsCore {
             }
         }
 
-        // underscores and lower case column names read badly, so tidy the headers
+        // nicer headers from the column names
         void bindGrid(DataGridView^ grid, DataTable^ table)
         {
             grid->DataSource = nullptr;
@@ -141,12 +155,27 @@ namespace UarmsCore {
             catch (Exception^ ex) { MessageBox::Show(ex->Message, mode); }
         }
 
+        // only years that have graduates
         void showGraduationList()
         {
             try
             {
                 mainTable = ReportRepository::graduationList();
                 bindGrid(gridMain, mainTable);
+
+                List<String^>^ years = gcnew List<String^>();
+                for each (DataRow^ row in mainTable->Rows)
+                {
+                    String^ year = Convert::ToString(row["class_of"]);
+                    if (!years->Contains(year))
+                        years->Add(year);
+                }
+                years->Sort();
+
+                comboClassYear->Items->Add("All years");
+                for each (String^ year in years)
+                    comboClassYear->Items->Add(year);
+                comboClassYear->SelectedIndex = 0;
             }
             catch (Exception^ ex) { MessageBox::Show(ex->Message, mode); }
         }
@@ -169,6 +198,16 @@ namespace UarmsCore {
         String^ csvCell(String^ text)
         {
             return "\"" + text->Replace("\"", "\"\"") + "\"";
+        }
+
+        void onClassYearChanged(Object^ sender, EventArgs^ e)
+        {
+            if (mainTable == nullptr) return;
+            String^ picked = comboClassYear->Text;
+            if (picked == "All years")
+                mainTable->DefaultView->RowFilter = String::Empty;
+            else
+                mainTable->DefaultView->RowFilter = "class_of = '" + picked + "'";
         }
 
         void onShowClicked(Object^ sender, EventArgs^ e)
@@ -202,10 +241,10 @@ namespace UarmsCore {
                 for each (DataColumn^ column in mainTable->Columns)
                     text->Append(csvCell(column->ColumnName))->Append(",");
                 text->AppendLine();
-                for each (DataRow^ row in mainTable->Rows)
+                for each (DataRowView^ rowView in mainTable->DefaultView)
                 {
                     for each (DataColumn^ column in mainTable->Columns)
-                        text->Append(csvCell(Convert::ToString(row[column])))->Append(",");
+                        text->Append(csvCell(Convert::ToString(rowView->Row[column])))->Append(",");
                     text->AppendLine();
                 }
                 System::IO::File::WriteAllText(chooser->FileName, text->ToString(), System::Text::Encoding::UTF8);
