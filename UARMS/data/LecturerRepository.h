@@ -21,7 +21,7 @@ namespace UarmsCore {
             command->Parameters->AddWithValue("@contract", item->ContractType);
         }
 
-        // codes look like LC-014: one more than the highest number already used
+        // next code after the highest one, LC-028 and so on
         static String^ issueStaffCode(MySqlConnection^ link, MySqlTransaction^ unit)
         {
             MySqlCommand^ command = gcnew MySqlCommand(
@@ -72,7 +72,6 @@ namespace UarmsCore {
             return found;
         }
 
-        // the screen shows this list, capped at 200 rows so a big school stays fast
         static List<LecturerLine^>^ fetchRoster(String^ filter)
         {
             List<LecturerLine^>^ lines = gcnew List<LecturerLine^>();
@@ -186,7 +185,6 @@ namespace UarmsCore {
             finally { link->Close(); }
         }
 
-        // the staff code is issued once and never changes
         virtual bool update(Lecturer^ item)
         {
             MySqlConnection^ link = DatabaseGateway::openLink();
@@ -217,7 +215,7 @@ namespace UarmsCore {
             finally { link->Close(); }
         }
 
-        // a lecturer with course sections can't be deleted, and the rollback keeps the sign in account
+        // sections pointing at the lecturer block this
         virtual bool remove(int key)
         {
             MySqlConnection^ link = DatabaseGateway::openLink();
