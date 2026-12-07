@@ -3,7 +3,7 @@
 namespace UarmsCore {
     using namespace System;
 
-    // one row in either registration grid, so the unused columns just stay hidden
+    // used by both registration grids
     public ref class RegistrationLine
     {
     public:
