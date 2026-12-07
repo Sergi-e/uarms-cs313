@@ -150,6 +150,7 @@ namespace UarmsCore {
             catch (Exception^ ex) { MessageBox::Show(ex->Message, "Enter Grades"); }
         }
 
+        // asks first, submitted scores lock
         void onSubmitClicked(Object^ sender, EventArgs^ e)
         {
             if (comboSection->SelectedItem == nullptr)
