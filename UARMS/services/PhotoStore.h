@@ -14,7 +14,7 @@ namespace UarmsCore {
         }
 
     public:
-        // returns the stored file name, which is what the database keeps
+        // copies into photos, the database keeps the name
         static String^ saveCopy(String^ sourcePath)
         {
             Directory::CreateDirectory(folderPath());
@@ -24,7 +24,7 @@ namespace UarmsCore {
             return storedName;
         }
 
-        // read the bytes first so the file isn't locked while it is on screen
+        // bytes first so the file isn't locked
         static System::Drawing::Image^ load(String^ fileName)
         {
             if (String::IsNullOrEmpty(fileName)) return nullptr;
@@ -34,4 +34,4 @@ namespace UarmsCore {
             return System::Drawing::Image::FromStream(gcnew MemoryStream(bytes));
         }
     };
-}s
+}
