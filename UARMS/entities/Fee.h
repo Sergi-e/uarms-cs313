@@ -56,7 +56,7 @@ namespace UarmsCore {
 
         bool hasPaymentDate() { return DateTime::Compare(LastPaymentOn, DateTime::MinValue) != 0; }
 
-        // the two amounts are set one at a time, so they can only be compared once both are in
+        // runs after both amounts are set
         void validate()
         {
             if (Decimal::Compare(settledValue, billedValue) > 0)
