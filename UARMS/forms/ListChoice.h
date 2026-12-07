@@ -15,7 +15,7 @@ namespace UarmsCore {
             Caption = caption;
         }
 
-        // the dropdown shows whatever ToString gives
+        // the combo box shows this
         virtual String^ ToString() override { return Caption; }
     };
 }
