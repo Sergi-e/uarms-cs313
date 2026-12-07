@@ -9,7 +9,7 @@ namespace UarmsCore {
     public:
         static bool isAdmin() { return SessionContext::AccessRole == "Admin"; }
 
-        // each screen calls this first, so the menu isn't the only thing standing between a role and a screen
+        // first line of every screen
         static void require(String^ role)
         {
             if (SessionContext::AccessRole != role)
