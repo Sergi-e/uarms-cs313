@@ -24,7 +24,7 @@ namespace UarmsCore {
         }
 
     private:
-        // typed as the interface on purpose, the form doesn't care which repository it gets
+        // typed as the interface on purpose
         IRepository<Department^>^ store;
         TextBox^ inputDepartmentName;
         DataGridView^ gridDepartments;
