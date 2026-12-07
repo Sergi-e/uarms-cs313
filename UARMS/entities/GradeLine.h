@@ -3,7 +3,7 @@
 namespace UarmsCore {
     using namespace System;
 
-    // one student's grade row, used by the entry and approval screens
+    // one student's row on the grade screens
     public ref class GradeLine
     {
     public:
