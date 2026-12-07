@@ -17,7 +17,7 @@ namespace UarmsCore {
         }
 
     public:
-        // Ashesi caps a term at 5.5 units
+        // Ashesi limit
         literal double MaxUnitsPerTerm = 5.5;
 
         static bool enrol(int studentNo, int sectionNo, String^% notice)
@@ -28,7 +28,7 @@ namespace UarmsCore {
                 MySqlTransaction^ unit = link->BeginTransaction();
                 try
                 {
-                    // FOR UPDATE locks the section so two students can't take the last seat together
+                    // FOR UPDATE stops two students taking the last seat
                     MySqlCommand^ sectionLookup = gcnew MySqlCommand(
                         "SELECT s.term_no, s.seat_limit, c.credit_hours, t.term_open "
                         "FROM course_sections s JOIN courses c ON c.course_no = s.course_no "
@@ -58,7 +58,6 @@ namespace UarmsCore {
                     if (!found) return refuse(unit, notice, "That section no longer exists.");
                     if (!termOpen) return refuse(unit, notice, "Registration is closed for this term.");
 
-                    // a dropped row is reused so the unique student and section pair stays valid
                     int existingNo = 0;
                     String^ existingStatus = String::Empty;
                     MySqlCommand^ existingLookup = gcnew MySqlCommand(
@@ -133,7 +132,7 @@ namespace UarmsCore {
             finally { link->Close(); }
         }
 
-        // a course with a grade on it can't be dropped any more
+        // no dropping once a grade exists
         static bool withdraw(int studentNo, int registrationNo, String^% notice)
         {
             MySqlConnection^ link = DatabaseGateway::openLink();
