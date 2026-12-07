@@ -11,7 +11,7 @@ namespace UarmsCore {
     public ref class StudentRepository : public IRepository<Student^>
     {
     private:
-        // optional columns go in as NULL when the box was left empty
+        // blank optional fields become NULL
         static Object^ textOrNull(String^ value)
         {
             if (String::IsNullOrWhiteSpace(value))
@@ -86,7 +86,7 @@ namespace UarmsCore {
             return found;
         }
 
-        // the screen shows this short list, capped at 200 rows so a big school stays fast
+        // capped at 200, search narrows it
         static List<StudentLine^>^ fetchRoster(String^ filter)
         {
             List<StudentLine^>^ lines = gcnew List<StudentLine^>();
@@ -165,7 +165,7 @@ namespace UarmsCore {
 
         virtual Student^ fetchById(int key) { return fetchStudent(key); }
 
-        // people and students are saved together, so a failure leaves neither behind
+        // people and students go in together
         virtual int insert(Student^ item)
         {
             MySqlConnection^ link = DatabaseGateway::openLink();
@@ -213,7 +213,7 @@ namespace UarmsCore {
             finally { link->Close(); }
         }
 
-        // the index number is issued once and never changes
+        // index number never changes
         virtual bool update(Student^ item)
         {
             MySqlConnection^ link = DatabaseGateway::openLink();
@@ -251,7 +251,7 @@ namespace UarmsCore {
             finally { link->Close(); }
         }
 
-        // registrations and grades block the delete, and the rollback keeps the sign in account
+        // rolls back if registrations exist
         virtual bool remove(int key)
         {
             MySqlConnection^ link = DatabaseGateway::openLink();
