@@ -26,7 +26,7 @@ namespace UarmsCore {
             return period;
         }
 
-        // the database columns allow NULL, so an empty date has to go in as NULL
+        // empty date goes in as NULL
         static Object^ dateOrNull(DateTime when)
         {
             if (DateTime::Compare(when, DateTime::MinValue) == 0)
@@ -74,7 +74,6 @@ namespace UarmsCore {
             finally { link->Close(); }
         }
 
-        // registration only lets students pick from terms that are open
         List<AcademicTerm^>^ fetchOpenTerms()
         {
             MySqlConnection^ link = DatabaseGateway::openLink();
@@ -156,7 +155,7 @@ namespace UarmsCore {
             finally { link->Close(); }
         }
 
-        // a real delete, the database refuses it when sections already use the term
+        // real delete, the database refuses if sections use it
         virtual bool remove(int key)
         {
             MySqlConnection^ link = DatabaseGateway::openLink();
