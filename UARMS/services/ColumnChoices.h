@@ -9,7 +9,7 @@ namespace UarmsCore {
     public ref class ColumnChoices abstract sealed
     {
     public:
-        // turns enum('Active','Deferred') into a list of the words inside
+        // reads enum values so the lists match the schema
         static List<String^>^ forColumn(String^ tableName, String^ columnName)
         {
             List<String^>^ options = gcnew List<String^>();
