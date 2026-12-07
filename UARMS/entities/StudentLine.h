@@ -3,6 +3,7 @@
 namespace UarmsCore {
     using namespace System;
 
+    // only what the grid shows
     public ref class StudentLine
     {
     public:
