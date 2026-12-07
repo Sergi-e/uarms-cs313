@@ -47,7 +47,7 @@ namespace UarmsCore {
             return found;
         }
 
-        // no payment yet goes in as NULL
+        // no payment yet is NULL
         static Object^ dateOrNull(DateTime when)
         {
             if (DateTime::Compare(when, DateTime::MinValue) == 0)
@@ -87,7 +87,6 @@ namespace UarmsCore {
             return terms;
         }
 
-        // the screen shows this list, capped at 200 rows so a big school stays fast
         static List<Fee^>^ fetchLedger(String^ filter)
         {
             MySqlConnection^ link = DatabaseGateway::openLink();
@@ -205,4 +204,4 @@ namespace UarmsCore {
             finally { link->Close(); }
         }
     };
-}s
+}
