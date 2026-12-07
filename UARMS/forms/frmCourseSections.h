@@ -179,7 +179,6 @@ namespace UarmsCore {
             inputSeatLimit->Value = 60;
         }
 
-        // the entity setter checks the seat limit, so bad input throws from here
         CourseSection^ readFields()
         {
             CourseSection^ candidate = gcnew CourseSection();
