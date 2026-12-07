@@ -194,7 +194,7 @@ namespace UarmsCore {
             this->Controls->Add(makeButton("Search", 400, 425, 100, gcnew EventHandler(this, &frmStudents::onSearchClicked)));
         }
 
-        // sex and standing come from the database so the lists can't drift from the schema
+        // sex and standing come from the database
         void loadChoices()
         {
             for each (String^ word in ColumnChoices::forColumn("people", "sex"))
@@ -223,6 +223,7 @@ namespace UarmsCore {
             }
         }
 
+        // loads from memory so the file stays free
         void showPhoto(String^ fileName)
         {
             pictureStudent->Image = nullptr;
@@ -230,7 +231,6 @@ namespace UarmsCore {
             String^ folder = System::IO::Path::Combine(AppDomain::CurrentDomain->BaseDirectory, "photos");
             String^ fullPath = System::IO::Path::Combine(folder, fileName);
             if (!System::IO::File::Exists(fullPath)) return;
-            // read the bytes first so the file isn't locked while it is on screen
             array<Byte>^ bytes = System::IO::File::ReadAllBytes(fullPath);
             pictureStudent->Image = System::Drawing::Image::FromStream(gcnew System::IO::MemoryStream(bytes));
         }
@@ -275,7 +275,6 @@ namespace UarmsCore {
             gridStudents->ClearSelection();
         }
 
-        // the entity setters do the validation, so bad input throws from here
         Student^ readFields()
         {
             if (comboProgramme->SelectedItem == nullptr)
