@@ -18,7 +18,6 @@ namespace UarmsCore {
     public:
         frmProgrammes()
         {
-            // the guard runs first so a non admin never reaches the database
             AccessGuard::require("Admin");
             store = gcnew ProgrammeRepository();
             departmentStore = gcnew DepartmentRepository();
@@ -28,7 +27,6 @@ namespace UarmsCore {
         }
 
     private:
-        // typed as the interface on purpose, the form doesn't care which repository it gets
         IRepository<Programme^>^ store;
         IRepository<Department^>^ departmentStore;
         ComboBox^ comboDepartment;
@@ -51,7 +49,6 @@ namespace UarmsCore {
             return label;
         }
 
-        // all four buttons share one row, only the left position changes
         Button^ makeButton(String^ caption, int left, EventHandler^ handler)
         {
             Button^ button = gcnew Button();
@@ -81,14 +78,16 @@ namespace UarmsCore {
 
             comboAwardType = gcnew ComboBox();
             comboAwardType->DropDownStyle = ComboBoxStyle::DropDownList;
-            comboAwardType->Items->AddRange(gcnew array<Object^>{ "BSc", "BA", "MSc", "MA", "PhD" });
+            comboAwardType->Items->AddRange(gcnew array<Object^>{ "BSc", "BA", "LLB", "MSc", "MA", "PhD" });
             comboAwardType->SelectedIndex = 0;
             comboAwardType->SetBounds(170, 140, 120, 26);
 
             inputCredits = gcnew NumericUpDown();
             inputCredits->Minimum = 1;
-            inputCredits->Maximum = 300;
-            inputCredits->Value = 120;
+            inputCredits->Maximum = 60;
+            inputCredits->DecimalPlaces = 1;
+            inputCredits->Increment = System::Decimal(0.5);
+            inputCredits->Value = System::Decimal(33.5);
             inputCredits->SetBounds(170, 180, 80, 26);
 
             buttonAddNew = makeButton("Add New", 20, gcnew EventHandler(this, &frmProgrammes::onAddClicked));
@@ -109,7 +108,7 @@ namespace UarmsCore {
             this->Controls->Add(makeLabel("Programme code:", 60));
             this->Controls->Add(makeLabel("Programme name:", 100));
             this->Controls->Add(makeLabel("Award type:", 140));
-            this->Controls->Add(makeLabel("Credits to graduate:", 180));
+            this->Controls->Add(makeLabel("Units to graduate:", 180));
             this->Controls->Add(comboDepartment);
             this->Controls->Add(inputProgrammeCode);
             this->Controls->Add(inputProgrammeName);
@@ -122,7 +121,6 @@ namespace UarmsCore {
             this->Controls->Add(gridProgrammes);
         }
 
-        // archived departments don't show up here because fetchAll leaves them out
         void loadDepartmentChoices()
         {
             comboDepartment->DisplayMember = "DepartmentName";
@@ -130,7 +128,6 @@ namespace UarmsCore {
             comboDepartment->DataSource = departmentStore->fetchAll();
         }
 
-        // the key and archive date columns stay hidden, the rest get plain headers
         void reloadGrid()
         {
             gridProgrammes->DataSource = nullptr;
@@ -144,17 +141,16 @@ namespace UarmsCore {
                 gridProgrammes->Columns["ProgrammeCode"]->HeaderText = "Code";
                 gridProgrammes->Columns["ProgrammeName"]->HeaderText = "Programme";
                 gridProgrammes->Columns["AwardType"]->HeaderText = "Award";
-                gridProgrammes->Columns["CreditsToGraduate"]->HeaderText = "Credits";
+                gridProgrammes->Columns["CreditsToGraduate"]->HeaderText = "Units";
             }
             gridProgrammes->ClearSelection();
             selectedNo = 0;
             inputProgrammeCode->Clear();
             inputProgrammeName->Clear();
             comboAwardType->SelectedIndex = 0;
-            inputCredits->Value = 120;
+            inputCredits->Value = System::Decimal(33.5);
         }
 
-        // the entity setters do the validation, so bad input throws from here
         Programme^ readFields()
         {
             if (comboDepartment->SelectedValue == nullptr)
@@ -164,7 +160,7 @@ namespace UarmsCore {
             candidate->ProgrammeCode = inputProgrammeCode->Text;
             candidate->ProgrammeName = inputProgrammeName->Text;
             candidate->AwardType = comboAwardType->Text;
-            candidate->CreditsToGraduate = Convert::ToInt32(inputCredits->Value);
+            candidate->CreditsToGraduate = Convert::ToDouble(inputCredits->Value);
             return candidate;
         }
 
@@ -174,7 +170,6 @@ namespace UarmsCore {
             MessageBox::Show(notice, "Programmes");
         }
 
-        // copies the clicked row into the boxes so it can be edited
         void onRowPicked(Object^ sender, DataGridViewCellEventArgs^ e)
         {
             if (e->RowIndex < 0) return;
@@ -217,7 +212,6 @@ namespace UarmsCore {
             catch (Exception^ ex) { showProblem(ex); }
         }
 
-        // asks first because the row leaves the list
         void onArchiveClicked(Object^ sender, EventArgs^ e)
         {
             if (selectedNo == 0)
