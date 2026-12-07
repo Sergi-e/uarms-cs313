@@ -28,6 +28,7 @@ namespace UarmsCore {
             ArchivedOn = DateTime::MinValue;
         }
 
+        // date is MinValue when it was never archived
         bool isArchived() { return DateTime::Compare(ArchivedOn, DateTime::MinValue) != 0; }
     };
 }
