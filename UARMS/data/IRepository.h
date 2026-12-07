@@ -4,7 +4,7 @@ namespace UarmsCore {
     using namespace System;
     using namespace System::Collections::Generic;
 
-    // one contract for every table, so a form never needs to know which repository it holds
+    // every table repository follows this
     generic<typename T>
     public interface class IRepository
     {
