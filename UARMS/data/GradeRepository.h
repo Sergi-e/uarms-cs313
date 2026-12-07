@@ -10,7 +10,7 @@ namespace UarmsCore {
     public ref class GradeRepository abstract sealed
     {
     private:
-        // LEFT JOIN so students with no score yet still show up as "Not entered"
+        // LEFT JOIN keeps students with no score yet
         literal String^ LineSelect =
             L"SELECT r.registration_no, COALESCE(g.entry_no, 0) AS entry_no, st.index_number, "
             L"CONCAT(p.surname, ', ', p.given_name) AS student_name, c.course_code, "
