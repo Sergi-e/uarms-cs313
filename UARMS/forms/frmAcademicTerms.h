@@ -113,7 +113,7 @@ namespace UarmsCore {
             this->Controls->Add(gridTerms);
         }
 
-        // a seeded term can have no dates, and the picker can't show year 0001
+        // picker can't show year 0001
         DateTime usableDate(DateTime when)
         {
             if (when.Year < 1900) return DateTime::Today;
