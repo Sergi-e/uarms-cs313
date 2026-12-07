@@ -150,7 +150,7 @@ namespace UarmsCore {
             comboLevel->SelectedIndex = 0;
         }
 
-        // the entity setters do the validation, so bad input throws from here
+        // setters throw on bad input
         Course^ readFields()
         {
             if (comboProgramme->SelectedValue == nullptr)
