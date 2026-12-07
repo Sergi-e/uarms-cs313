@@ -19,7 +19,7 @@ namespace UarmsCore {
         property String^ TermLabel;
         property String^ LecturerName;
 
-        // registration will stop when this many students have signed up
+        // registration stops at this number
         property int SeatLimit {
             int get() { return seatsValue; }
             void set(int value) {
