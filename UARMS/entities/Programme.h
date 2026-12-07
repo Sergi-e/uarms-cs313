@@ -8,7 +8,7 @@ namespace UarmsCore {
     private:
         String^ codeText;
         String^ nameText;
-        int creditsValue;
+        double creditsValue;
 
     public:
         property int ProgrammeNo;
@@ -17,7 +17,7 @@ namespace UarmsCore {
         property String^ AwardType;
         property DateTime ArchivedOn;
 
-        // saved in capitals so bsc-cs and BSC-CS can't both exist
+        // stored in capitals
         property String^ ProgrammeCode {
             String^ get() { return codeText; }
             void set(String^ value) {
@@ -36,9 +36,10 @@ namespace UarmsCore {
             }
         }
 
-        property int CreditsToGraduate {
-            int get() { return creditsValue; }
-            void set(int value) {
+        // units, halves allowed
+        property double CreditsToGraduate {
+            double get() { return creditsValue; }
+            void set(double value) {
                 if (value < 1)
                     throw gcnew ArgumentException("Credits to graduate must be at least 1.");
                 creditsValue = value;
@@ -49,13 +50,13 @@ namespace UarmsCore {
         {
             codeText = String::Empty;
             nameText = String::Empty;
-            creditsValue = 120;
+            creditsValue = 33.5;
             AwardType = "BSc";
             DepartmentName = String::Empty;
             ArchivedOn = DateTime::MinValue;
         }
 
-        // MinValue means the programme was never archived
+        // MinValue means still active
         bool isArchived() { return DateTime::Compare(ArchivedOn, DateTime::MinValue) != 0; }
     };
 }
