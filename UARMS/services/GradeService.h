@@ -10,11 +10,11 @@ namespace UarmsCore {
     using namespace System::Globalization;
     using namespace MySql::Data::MySqlClient;
 
-    // Draft, then Submitted by the lecturer, then Approved by the admin
+    // Draft, then Submitted, then Approved
     public ref class GradeService abstract sealed
     {
     private:
-        // the database says whether a column points at login accounts or at people
+        // fk can point at accounts or people, so ask the database
         static int actorFor(MySqlConnection^ link, MySqlTransaction^ unit, String^ tableName, String^ columnName)
         {
             MySqlCommand^ command = gcnew MySqlCommand(
@@ -29,7 +29,7 @@ namespace UarmsCore {
             return SessionContext::Holder->PersonNo;
         }
 
-        // skipped when an AFTER trigger on grade_entries already keeps the history
+        // skipped when a trigger already logs it
         static void writeRevision(MySqlConnection^ link, MySqlTransaction^ unit, int entryNo,
             Object^ scoreBefore, double scoreAfter, Object^ stateBefore, String^ stateAfter)
         {
@@ -60,7 +60,7 @@ namespace UarmsCore {
         }
 
     public:
-        // only the lecturer who teaches the section can score it, and only while it is a draft
+        // own sections only, drafts only
         static bool saveScore(int registrationNo, String^ scoreText, String^% notice)
         {
             double score = 0;
@@ -214,7 +214,7 @@ namespace UarmsCore {
             finally { link->Close(); }
         }
 
-        // admin only, and only entries that are still Submitted can be approved
+        // admin only
         static bool approveEntries(List<int>^ entryNos, String^% notice)
         {
             AccessGuard::require("Admin");
