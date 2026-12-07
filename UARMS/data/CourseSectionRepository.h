@@ -11,7 +11,7 @@ namespace UarmsCore {
     public ref class CourseSectionRepository : public IRepository<CourseSection^>
     {
     private:
-        // lecturers share their person_no with people, so the name comes from there
+        // lecturer name comes through the people table
         literal String^ SelectColumns =
             L"SELECT s.section_no, s.course_no, c.course_code, c.course_title, s.term_no, "
             L"t.academic_year, t.term_label, s.lecturer_no, "
@@ -78,7 +78,6 @@ namespace UarmsCore {
             finally { link->Close(); }
         }
 
-        // the lecturer's own "My Sections" screen will use this
         List<CourseSection^>^ fetchByLecturer(int lecturerNo)
         {
             MySqlConnection^ link = DatabaseGateway::openLink();
@@ -159,7 +158,7 @@ namespace UarmsCore {
             finally { link->Close(); }
         }
 
-        // a real delete, the database refuses it once students are registered
+        // refused once students are registered
         virtual bool remove(int key)
         {
             MySqlConnection^ link = DatabaseGateway::openLink();
