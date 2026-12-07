@@ -18,7 +18,6 @@ namespace UarmsCore {
     using namespace System;
     using namespace System::Windows::Forms;
 
-    // the one place that maps a menu caption to its screen
     public ref class ScreenCatalog abstract sealed
     {
     private:
@@ -29,7 +28,7 @@ namespace UarmsCore {
         }
 
     public:
-        // false means that caption has no screen yet
+        // new screens get added here
         static bool tryOpen(String^ caption, Form^ parent)
         {
             if (caption == "Departments") { showInside(parent, gcnew frmDepartments()); return true; }
