@@ -185,7 +185,6 @@ namespace UarmsCore {
             this->Controls->Add(makeButton("Search", 400, 425, 100, gcnew EventHandler(this, &frmLecturers::onSearchClicked)));
         }
 
-        // sex and contract come from the database so the lists can't drift from the schema
         void loadChoices()
         {
             for each (String^ word in ColumnChoices::forColumn("people", "sex"))
@@ -214,7 +213,7 @@ namespace UarmsCore {
             }
         }
 
-        // a stored date outside the picker's range would throw, so it falls back to today
+        // old dates outside the picker would crash it
         void setDate(DateTimePicker^ picker, DateTime when)
         {
             if (DateTime::Compare(when, picker->MinDate) < 0 || DateTime::Compare(when, picker->MaxDate) > 0)
@@ -265,7 +264,6 @@ namespace UarmsCore {
             gridLecturers->ClearSelection();
         }
 
-        // the entity setters do the validation, so bad input throws from here
         Lecturer^ readFields()
         {
             if (comboDepartment->SelectedItem == nullptr)
