@@ -18,7 +18,7 @@ namespace UarmsCore {
             command->Parameters->AddWithValue("@hired", item->HiredOn);
         }
 
-        // codes look like AS-201: one more than the highest number already used
+        // same idea with the AS prefix
         static String^ issueStaffCode(MySqlConnection^ link, MySqlTransaction^ unit)
         {
             MySqlCommand^ command = gcnew MySqlCommand(
@@ -70,7 +70,6 @@ namespace UarmsCore {
             return found;
         }
 
-        // the screen shows this list, capped at 200 rows so a big school stays fast
         static List<AdministrativeStaffLine^>^ fetchRoster(String^ filter)
         {
             List<AdministrativeStaffLine^>^ lines = gcnew List<AdministrativeStaffLine^>();
@@ -178,7 +177,6 @@ namespace UarmsCore {
             finally { link->Close(); }
         }
 
-        // the staff code is issued once and never changes
         virtual bool update(AdministrativeStaff^ item)
         {
             MySqlConnection^ link = DatabaseGateway::openLink();
@@ -208,7 +206,7 @@ namespace UarmsCore {
             finally { link->Close(); }
         }
 
-        // someone with audit trail entries can't be deleted, and the rollback keeps the sign in account
+        // audit trail rows block this
         virtual bool remove(int key)
         {
             MySqlConnection^ link = DatabaseGateway::openLink();
