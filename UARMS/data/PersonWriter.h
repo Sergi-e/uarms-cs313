@@ -6,7 +6,7 @@ namespace UarmsCore {
     using namespace System;
     using namespace MySql::Data::MySqlClient;
 
-    // students, lecturers and staff all sit on the people table, so its SQL lives here once
+    // people table sql shared by students, lecturers and staff
     public ref class PersonWriter abstract sealed
     {
     private:
@@ -25,7 +25,6 @@ namespace UarmsCore {
         }
 
     public:
-        // optional columns go in as NULL when the box was left empty
         static Object^ textOrNull(String^ value)
         {
             if (String::IsNullOrWhiteSpace(value))
