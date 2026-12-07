@@ -3,6 +3,7 @@
 namespace UarmsCore {
     using namespace System;
 
+    // grid row
     public ref class AdministrativeStaffLine
     {
     public:
