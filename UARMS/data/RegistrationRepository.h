@@ -44,7 +44,7 @@ namespace UarmsCore {
         }
 
     public:
-        // sections in open terms that this student has not already taken
+        // open terms only, minus what they already took
         static List<RegistrationLine^>^ fetchOpenOfferings(int studentNo)
         {
             MySqlConnection^ link = DatabaseGateway::openLink();
