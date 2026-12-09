@@ -355,7 +355,11 @@ namespace UarmsCore {
                 Lecturer^ fresh = readFields();
                 int newNo = store->insert(fresh);
                 AuditLogger::log("INSERT", "lecturers", newNo, fresh->StaffCode);
-                MessageBox::Show("Lecturer added. The staff code is " + fresh->StaffCode + ".", "Lecturers");
+                MessageBox::Show("Lecturer added. Staff code: " + fresh->StaffCode
+                    + "\r\nUsername: " + safe_cast<LecturerRepository^>(store)->CreatedUsername
+                    + "\r\nTemporary password: " + safe_cast<LecturerRepository^>(store)->TemporaryPassword
+                    + "\r\n\r\nShare these credentials securely with the lecturer.",
+                    "Lecturer Account Created", MessageBoxButtons::OK, MessageBoxIcon::Information);
                 clearForm();
                 reloadGrid();
             }
