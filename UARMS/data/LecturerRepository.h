@@ -3,6 +3,7 @@
 #include "PersonRowMapper.h"
 #include "PersonWriter.h"
 #include "../entities/LecturerLine.h"
+#include "../services/PasswordVault.h"
 
 namespace UarmsCore {
     using namespace System;
@@ -11,6 +12,10 @@ namespace UarmsCore {
 
     public ref class LecturerRepository : public IRepository<Lecturer^>
     {
+    public:
+        property String^ CreatedUsername;
+        property String^ TemporaryPassword;
+
     private:
         static void addLecturerValues(MySqlCommand^ command, Lecturer^ item)
         {
@@ -28,6 +33,50 @@ namespace UarmsCore {
                 "SELECT COALESCE(MAX(CAST(SUBSTRING(staff_code, 4) AS UNSIGNED)), 0) + 1 FROM lecturers", link, unit);
             int next = Convert::ToInt32(command->ExecuteScalar());
             return String::Format("LC-{0:000}", next);
+        }
+
+        static String^ issueUsername(MySqlConnection^ link, MySqlTransaction^ unit, Lecturer^ item)
+        {
+            String^ baseName = String::Empty;
+            if (!String::IsNullOrWhiteSpace(item->GivenName))
+                baseName += item->GivenName->Substring(0, 1);
+            if (!String::IsNullOrWhiteSpace(item->Surname))
+                baseName += "." + item->Surname;
+
+            System::Text::StringBuilder^ cleanName = gcnew System::Text::StringBuilder();
+            for each (Char letter in baseName->ToLowerInvariant())
+                if (Char::IsLetterOrDigit(letter) || letter == '.')
+                    cleanName->Append(letter);
+            baseName = cleanName->ToString()->Trim('.');
+            if (String::IsNullOrWhiteSpace(baseName))
+                baseName = "lecturer";
+
+            String^ username = baseName;
+            int suffix = 1;
+            while (true)
+            {
+                MySqlCommand^ lookup = gcnew MySqlCommand(
+                    "SELECT COUNT(*) FROM login_accounts WHERE username = @username", link, unit);
+                lookup->Parameters->AddWithValue("@username", username);
+                if (Convert::ToInt32(lookup->ExecuteScalar()) == 0)
+                    return username;
+                username = baseName + suffix.ToString();
+                suffix++;
+            }
+        }
+
+        static void addLecturerAccount(MySqlConnection^ link, MySqlTransaction^ unit,
+            int personNo, String^ username, String^ temporaryPassword)
+        {
+            String^ saltText = PasswordVault::newSalt();
+            MySqlCommand^ command = gcnew MySqlCommand(
+                "INSERT INTO login_accounts (person_no, username, password_salt, password_digest, access_role) "
+                "VALUES (@person, @username, @salt, @digest, 'Lecturer')", link, unit);
+            command->Parameters->AddWithValue("@person", personNo);
+            command->Parameters->AddWithValue("@username", username);
+            command->Parameters->AddWithValue("@salt", saltText);
+            command->Parameters->AddWithValue("@digest", PasswordVault::digestFor(saltText, temporaryPassword));
+            command->ExecuteNonQuery();
         }
 
     public:
@@ -152,6 +201,8 @@ namespace UarmsCore {
 
         virtual int insert(Lecturer^ item)
         {
+            CreatedUsername = nullptr;
+            TemporaryPassword = nullptr;
             MySqlConnection^ link = DatabaseGateway::openLink();
             try
             {
@@ -160,6 +211,8 @@ namespace UarmsCore {
                 {
                     int newNo = PersonWriter::insertPerson(link, unit, item);
                     String^ issued = issueStaffCode(link, unit);
+                    String^ username = issueUsername(link, unit, item);
+                    String^ temporaryPassword = PasswordVault::newTemporaryPassword();
 
                     MySqlCommand^ lecturerCommand = gcnew MySqlCommand(
                         "INSERT INTO lecturers (person_no, staff_code, department_no, academic_rank, "
@@ -170,10 +223,13 @@ namespace UarmsCore {
                     lecturerCommand->Parameters->AddWithValue("@code", issued);
                     addLecturerValues(lecturerCommand, item);
                     lecturerCommand->ExecuteNonQuery();
+                    addLecturerAccount(link, unit, newNo, username, temporaryPassword);
 
                     unit->Commit();
                     item->PersonNo = newNo;
                     item->StaffCode = issued;
+                    CreatedUsername = username;
+                    TemporaryPassword = temporaryPassword;
                     return newNo;
                 }
                 catch (Exception^)
