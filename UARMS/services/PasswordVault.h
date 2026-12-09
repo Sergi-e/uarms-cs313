@@ -26,8 +26,6 @@ namespace UarmsCore {
                                   StringComparison::OrdinalIgnoreCase);
         }
 
-        // 16 hex characters to fit password_salt. nothing calls this yet,
-        // it's for creating accounts from the app later
         static String^ newSalt()
         {
             array<Byte>^ randomBytes = gcnew array<Byte>(8);
@@ -35,6 +33,16 @@ namespace UarmsCore {
             generator->GetBytes(randomBytes);
             delete generator;
             return BitConverter::ToString(randomBytes)->Replace("-", "")->ToLowerInvariant();
+        }
+
+        static String^ newTemporaryPassword()
+        {
+            array<Byte>^ randomBytes = gcnew array<Byte>(18);
+            RandomNumberGenerator^ generator = RandomNumberGenerator::Create();
+            generator->GetBytes(randomBytes);
+            delete generator;
+            return Convert::ToBase64String(randomBytes)->Replace("+", "x")
+                ->Replace("/", "y")->TrimEnd(gcnew array<Char>{ '=' });
         }
     };
 }
