@@ -13,6 +13,7 @@
 #include "frmGradeApproval.h"
 #include "frmMySections.h"
 #include "frmReports.h"
+#include "../services/WindowTheme.h"
 
 namespace UarmsCore {
     using namespace System;
@@ -23,6 +24,7 @@ namespace UarmsCore {
     private:
         static void showInside(Form^ parent, Form^ screen)
         {
+            WindowTheme::apply(screen);
             screen->MdiParent = parent;
             screen->Show();
         }
